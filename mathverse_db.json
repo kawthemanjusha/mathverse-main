@@ -1,0 +1,117 @@
+{
+  "active_student_id": "explorer-you",
+  "students": {
+    "explorer-you": {
+      "id": "explorer-you",
+      "name": "You (Math Explorer)",
+      "avatar": "🚀",
+      "xp": 0,
+      "streak": 0,
+      "solved_ids": [],
+      "attempts": 0,
+      "correct": 0,
+      "daily_completed": [],
+      "quiz_history": [],
+      "used_ai": false,
+      "badges": [],
+      "is_npc": false,
+      "created_at": 1797215591
+    },
+    "maya-star": {
+      "id": "maya-star",
+      "name": "Maya (Classmate)",
+      "avatar": "👧🏽",
+      "xp": 280,
+      "streak": 5,
+      "solved_ids": [
+        "q-b-euler-1",
+        "q-b-euler-2",
+        "q-b-wilson-1",
+        "q-b-fermat-1",
+        "q-i-euler-1",
+        "q-i-wilson-1",
+        "q-i-fermat-1",
+        "q-a-euler-1"
+      ],
+      "attempts": 10,
+      "correct": 8,
+      "daily_completed": [],
+      "quiz_history": [
+        {
+          "date": "2026-12-10",
+          "score": 4,
+          "total": 5,
+          "percent": 80
+        }
+      ],
+      "used_ai": true,
+      "badges": [
+        "first-step",
+        "euler-adept",
+        "quiz-master",
+        "ai-curious"
+      ],
+      "is_npc": true
+    },
+    "aarav-spark": {
+      "id": "aarav-spark",
+      "name": "Aarav (Classmate)",
+      "avatar": "👦🏾",
+      "xp": 245,
+      "streak": 4,
+      "solved_ids": [
+        "q-b-euler-1",
+        "q-b-wilson-1",
+        "q-b-wilson-2",
+        "q-b-fermat-1",
+        "q-b-fermat-2",
+        "q-i-wilson-1",
+        "q-i-fermat-2"
+      ],
+      "attempts": 9,
+      "correct": 7,
+      "daily_completed": [],
+      "quiz_history": [
+        {
+          "date": "2026-12-11",
+          "score": 4,
+          "total": 5,
+          "percent": 80
+        }
+      ],
+      "used_ai": true,
+      "badges": [
+        "first-step",
+        "wilson-sage",
+        "fermat-flash",
+        "quiz-master"
+      ],
+      "is_npc": true
+    },
+    "leo-prime": {
+      "id": "leo-prime",
+      "name": "Leo (Challenger)",
+      "avatar": "🧑🏻",
+      "xp": 165,
+      "streak": 2,
+      "solved_ids": [
+        "q-b-euler-1",
+        "q-b-fermat-1",
+        "q-i-euler-2",
+        "q-i-fermat-1"
+      ],
+      "attempts": 6,
+      "correct": 4,
+      "daily_completed": [],
+      "quiz_history": [],
+      "used_ai": false,
+      "badges": [
+        "first-step"
+      ],
+      "is_npc": true
+    }
+  },
+  "chat_logs": {
+    "explorer-you": []
+  }
+}

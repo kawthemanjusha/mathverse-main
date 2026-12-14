@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHVERSE – Beyond The Numbers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Floating Mathematical Background Cosmos -->
+  <div id="math-cosmos" aria-hidden="true"></div>
+
+  <!-- Mathematical Loading Overlay -->
+  <div id="app-loader" class="loader-overlay">
+    <div class="loader-card">
+      <div class="loader-orbit">
+        <span class="orbit-symbol s1">φ(n)</span>
+        <span class="orbit-symbol s2">≡</span>
+        <span class="orbit-symbol s3">π</span>
+        <span class="orbit-core">∞</span>
+      </div>
+      <h2>Entering MATHVERSE...</h2>
+      <p>Preparing interactive blackboards &amp; number theory labs</p>
+    </div>
+  </div>
+
+  <!-- Animated Welcome Classroom Experience -->
+  <section id="intro-stage" class="intro-stage hidden" aria-label="Animated Classroom Introduction">
+    <div class="intro-ambient-shapes" aria-hidden="true">
+      <span class="float-badge b1">a^φ(n) ≡ 1</span>
+      <span class="float-badge b2">(p-1)! ≡ -1</span>
+      <span class="float-badge b3">a^(p-1) ≡ 1</span>
+      <span class="float-badge b4">★</span>
+    </div>
+
+    <div class="intro-topbar">
+      <div class="intro-brand">
+        <span class="brand-spark">✦</span>
+        <span>MATHVERSE CINEMA</span>
+      </div>
+      <div class="intro-controls-top">
+        <button id="intro-voice-toggle" class="btn btn-glass btn-sm" type="button" title="Toggle character voices">
+          🔊 Voice: ON
+        </button>
+        <button id="intro-replay-btn" class="btn btn-glass btn-sm" type="button">
+          ↺ Replay
+        </button>
+        <button id="skip-intro-btn" class="btn btn-neon btn-sm" type="button">
+          Skip Introduction →
+        </button>
+      </div>
+    </div>
+
+    <div class="classroom-scene">
+      <!-- Animated Classroom Blackboard -->
+      <div class="classroom-board-wrap">
+        <div class="blackboard">
+          <div class="board-header">
+            <span class="chalk-tag">CHALKBOARD • ROOM 3.14</span>
+            <span id="intro-scene-badge" class="scene-step-pill">Scene 1 / 5</span>
+          </div>
+          <div id="intro-board-content" class="board-equations">
+            <!-- Dynamically animated chalk equations -->
+          </div>
+          <div class="chalk-tray" aria-hidden="true">
+            <span class="chalk c-white"></span>
+            <span class="chalk c-blue"></span>
+            <span class="chalk c-lavender"></span>
+            <span class="duster"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two School Friends: Aarav & Maya -->
+      <div class="classroom-characters">
+        <div class="character-slot" id="intro-aarav-slot">
+          <div class="speech-bubble hidden" id="intro-aarav-bubble"></div>
+          <div id="intro-aarav-svg" class="character-figure"></div>
+          <div class="character-nameplate">Aarav</div>
+        </div>
+        <div class="character-slot" id="intro-maya-slot">
+          <div class="speech-bubble hidden" id="intro-maya-bubble"></div>
+          <div id="intro-maya-svg" class="character-figure"></div>
+          <div class="character-nameplate">Maya</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-footer-bar">
+      <div class="intro-progress-track">
+        <div id="intro-progress-fill" class="intro-progress-fill"></div>
+      </div>
+      <div class="intro-subtitles" id="intro-subtitle-box">
+        Welcome to Classroom 3.14! Press play or watch Aarav and Maya discover number magic...
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button id="mobile-nav-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">☰</button>
+        <div class="logo-wrap" data-nav="home" role="button" tabindex="0">
+          <div class="logo-emblem">∑</div>
+          <div>
+            <div class="logo-title">MATHVERSE</div>
+            <div class="logo-sub">Beyond The Numbers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="stat-pill" title="Your earned XP">
+          <span class="pill-icon">⚡</span>
+          <span id="hdr-xp">0</span> XP
+        </div>
+        <div class="stat-pill" title="Current streak">
+          <span class="pill-icon">🔥</span>
+          <span id="hdr-streak">0</span>
+        </div>
+        <button id="hdr-replay-intro" class="btn btn-glass btn-sm hide-xs" type="button" title="Watch the animated intro again">
+          🎬 Intro
+        </button>
+        <button id="hdr-ai-btn" class="btn btn-neon btn-sm" type="button">
+          🤖 AI Math Friend
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Sidebar Navigation -->
+      <aside id="sidebar-nav" class="sidebar-nav">
+        <div class="student-mini-card">
+          <div class="student-avatar" id="side-avatar">🚀</div>
+          <div class="student-meta">
+            <div class="student-name" id="side-name">You (Math Explorer)</div>
+            <div class="student-rank" id="side-accuracy">0% Accuracy • 0 Badges</div>
+          </div>
+          <button id="edit-profile-btn" class="icon-btn" type="button" title="Edit student name">✎</button>
+        </div>
+
+        <nav class="nav-list" aria-label="Main Sections">
+          <button class="nav-item active" data-nav="home"><span>🏠</span> Home Dashboard</button>
+          <button class="nav-item" data-nav="theorems"><span>✨</span> Explore Theorems</button>
+          <button class="nav-item" data-nav="applications"><span>🌍</span> Real-World Apps &amp; Video</button>
+          <button class="nav-item" data-nav="mathlab"><span>🧪</span> The Math Lab</button>
+          <button class="nav-item" data-nav="aitutor"><span>🤖</span> AI Math Friend</button>
+          <button class="nav-item" data-nav="formulas"><span>📚</span> Formula Library</button>
+          <button class="nav-item" data-nav="daily"><span>📅</span> Daily Challenge</button>
+          <button class="nav-item" data-nav="quiz"><span>🎯</span> Quiz Zone</button>
+          <button class="nav-item" data-nav="progress"><span>📊</span> Progress &amp; Badges</button>
+          <button class="nav-item" data-nav="scoreboard"><span>🏆</span> Student Scoreboard</button>
+        </nav>
+
+        <div class="ai-status-card" id="sidebar-ai-status">
+          <div class="ai-dot"></div>
+          <div>
+            <div class="ai-status-title">AI Tutor Engine</div>
+            <div class="ai-status-text" id="ai-status-label">Checking backend...</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Dynamic Content View -->
+      <main id="main-content" class="main-content">
+        <!-- Views rendered cleanly by modular JS components -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Video Player Modal (Shared for Real-World Apps & "Show Me a Video") -->
+  <div id="video-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-card modal-video">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="video-engine-badge">Educational Video Clip</span>
+          <h3 id="video-modal-title">Animated Blackboard Explanation</h3>
+        </div>
+        <button id="close-video-modal" class="icon-btn" type="button" aria-label="Close video">✕</button>
+      </div>
+
+      <div class="video-player-stage">
+        <canvas id="video-canvas" width="900" height="440"></canvas>
+        <div class="video-subtitle-bar" id="video-subtitle">Press Play to start the animated lesson!</div>
+      </div>
+
+      <div class="video-controls-bar">
+        <div class="vc-left">
+          <button id="vid-play-btn" class="btn btn-neon btn-sm" type="button">▶ Play</button>
+          <button id="vid-replay-btn" class="btn btn-glass btn-sm" type="button">↺ Replay</button>
+          <button id="vid-voice-btn" class="btn btn-glass btn-sm" type="button">🔊 Narration: ON</button>
+        </div>
+        <div class="vc-progress-wrap">
+          <input id="vid-scrubber" type="range" min="0" max="100" value="0" aria-label="Video progress" />
+          <span id="vid-time-label" class="mono-sm">0:00 / 0:24</span>
+        </div>
+        <div class="vc-right">
+          <label class="speed-label">
+            Speed
+            <select id="vid-speed">
+              <option value="0.8">0.8×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.25">1.25×</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile / AI Key Settings Modal -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Student Profile &amp; AI Settings</h3>
+        <button id="close-profile-modal" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Your Display Name (for Scoreboard)
+          <input id="profile-name-input" type="text" class="text-input" maxlength="32" placeholder="Enter your name..." />
+        </label>
+        <div class="field-label">Pick Your Avatar
+          <div class="avatar-picker" id="avatar-picker">
+            <button type="button" class="av-opt" data-av="🚀">🚀</button>
+            <button type="button" class="av-opt" data-av="🦊">🦊</button>
+            <button type="button" class="av-opt" data-av="🦉">🦉</button>
+            <button type="button" class="av-opt" data-av="⚡">⚡</button>
+            <button type="button" class="av-opt" data-av="🌟">🌟</button>
+            <button type="button" class="av-opt" data-av="🧠">🧠</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="ai-key-box">
+          <div class="field-label">Optional Live AI Connection (Local Session Only)</div>
+          <p class="muted-sm">
+            By default, MATHVERSE uses our built-in Symbolic Math Engine (Prototype AI Mode).
+            To connect a live LLM in this session, choose a provider and paste your API key (or set <code>GEMINI_API_KEY</code> in <code>.env</code>).
+          </p>
+          <div class="row-gap">
+            <select id="ai-provider-select" class="text-input">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI</option>
+            </select>
+            <input id="ai-key-input" type="password" class="text-input" placeholder="Optional API key..." />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="reset-progress-btn" class="btn btn-danger btn-sm" type="button">Reset My Progress</button>
+          <button id="save-profile-btn" class="btn btn-neon" type="button">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Modular Frontend Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/characters.js"></script>
+  <script src="/js/intro.js"></script>
+  <script src="/js/theorems.js"></script>
+  <script src="/js/applications.js"></script>
+  <script src="/js/mathlab.js"></script>
+  <script src="/js/aitutor.js"></script>
+  <script src="/js/extras.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
